@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import useGet from "../components/CRUD/GET";
 import useDelete from "../components/CRUD/DELETE";
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate } from "react-router";
 
 const ContenedorPagina = styled.div`
     display: grid;

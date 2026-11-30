@@ -3,7 +3,8 @@ import { useState } from "react";
 
 //tipamos los token aunque los tenemos en usestate para poder usarlos en context porque esta fuera de la funcion
 type Usuario = {
-    nombre: string;
+    id: string,
+    nombre: string,
 }
 type Token = { 
     token: string | null;

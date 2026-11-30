@@ -1,9 +1,10 @@
 import styled from '@emotion/styled';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import logo from '../assets/logo.svg';
 import fotousuario from '../assets/fotousuario.png';
 import { useState } from 'react';
 import useAuth from '../context/UseAuth';
+import usePost from './CRUD/POST';
 
 const Nav = styled.nav`
     display: flex;
@@ -68,9 +69,46 @@ const Opcion = styled.div`
     }
 `;
 
+type Usuario = {
+    nombre: string,
+    correo: string,
+    contrasena: string,
+    fechaNacimiento?: string;
+}
+type RespuestaUsuario = {
+  mensaje: string,
+  token: string,
+  usuario: DatosUsuario;
+}
+type DatosUsuario = {
+  nombre: string,
+  contrasena: string,
+  correo: string,
+  fechaNacimiento?: string;
+  id?: string
+}
+
 function Navbar(){
     const [menu, setMenu] = useState(false);
-    const { usuario } = useAuth();
+    const { usuario, setToken, setUsuario } = useAuth();
+
+    const navegar = useNavigate();
+    const navegarPerfil = () => {
+        navegar(`/perfil`);;
+    }
+    
+    const {POST } = usePost<Usuario, RespuestaUsuario>("http://localhost:3000/auth/logout");
+
+    const cerrarSesion = async () => {
+        try {
+            await POST();
+            setToken(null);
+            setUsuario(null);
+            navegar("/login");
+        } catch (err) {
+            console.error("Error al cerrar sesión:", err);
+        }
+    }
 
     return(
         <>
@@ -87,9 +125,8 @@ function Navbar(){
 
                     {menu && (
                         <OpcionesDropdown>
-                            <Opcion>Inicio</Opcion>
-                            <Opcion>Perfil</Opcion>
-                            <Opcion>Cerrar sesión</Opcion>
+                            <Opcion onClick={navegarPerfil}>Perfil</Opcion>
+                            <Opcion onClick={cerrarSesion}>Cerrar sesión</Opcion>
                         </OpcionesDropdown>
                     )}
                 </ContenedorDropdown>

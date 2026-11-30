@@ -1,5 +1,4 @@
 import { Routes, Route, Navigate } from 'react-router';
-import styled from '@emotion/styled';
 
 import Login from './components/Login';
 import Registro from './components/Registro';
@@ -14,6 +13,8 @@ import PerfilUsuario from './components/PerfilUsuario';
 import EditarUsuario from './components/EditarUsuario';
 import ListadoUsuarios from './layout/ListadoUsuarios';
 import NuevoUsuario from './components/NuevoUsuario';
+
+import PaginaNoEncontrada from './components/PaginaNoEncontrada';
 
 function App(){
   return(
@@ -36,6 +37,9 @@ function App(){
             <Route path="/usuarios" element={<ListadoUsuarios />} />
             <Route path="/usuarios/nuevo" element={<NuevoUsuario />} />
             <Route path="/usuarios/:id/editar" element={<EditarUsuario />} />
+          
+          {/* ERROR 404 -> SIN CONEXION */}
+            <Route path="*" element={<PaginaNoEncontrada />} />
         </Routes>
     </>
   )

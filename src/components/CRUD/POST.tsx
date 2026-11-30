@@ -8,7 +8,7 @@ function usePost<T, R>(url:string) {
 
     const { token } = useAuth();
 
-    async function POST(datos:T){
+    async function POST(datos?:T){
         setIsLoading(true);
         setError(null);
 
