@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import Navbar from "../components/Navbar";
 import useGet from "../components/CRUD/GET";
 import useDelete from "../components/CRUD/DELETE";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
 const ContenedorPagina = styled.div`
@@ -70,10 +70,23 @@ type RespuestaUsuario = {
 
 
 function ListadoUsuarios(){
+    const [buscador, setBuscador] = useState("");
+    const [busquedaAuto, setBusquedaAuto] = useState("");
     const [url, setUrl] = useState("http://localhost:3000/usuarios");
-    const { data, isLoading, error } = useGet<RespuestaUsuario>(url);
+     const urlBusqueda = busquedaAuto ? `http://localhost:3000/usuarios?q=${encodeURIComponent(busquedaAuto)}`: url;
+
+    const { data, isLoading, error } = useGet<RespuestaUsuario>(urlBusqueda);
     const { DELETE, isLoadingDelete, errorDelete } = useDelete();
 
+    useEffect(() => {
+            const temp = setTimeout(() => {
+                setBusquedaAuto(buscador);
+            }, 400);
+    
+            return () => clearTimeout(temp);
+    
+        }, [buscador]);
+    
 
     const next = () => {
         const dataNext = data?.links.next;
@@ -116,15 +129,19 @@ function ListadoUsuarios(){
         }
     }
 
-    if (isLoading) return <p>Cargando...</p>;
-    if (error) return <p>Error: {error}</p>;
-    if (isLoadingDelete) return <p>Cargando...</p>;
-    if (errorDelete) return <p>Error: {errorDelete}</p>;
-
     return(
         <>  
             <ContenedorPagina>
                 <Navbar />
+                <div>
+                    <form>
+                        <input
+                            placeholder="Buscar"
+                            value={buscador}
+                            onChange={(e) => setBuscador(e.target.value)}
+                        />
+                    </form>
+                </div>
                 <ContenedorLista>
                     <button onClick={botonNuevoUsuario}>Añadir usuario</button>
                     <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
@@ -143,27 +160,43 @@ function ListadoUsuarios(){
                             </tr>
                         </thead>
                         <tbody>
-                            {data?.data.map(t =>
+                            {isLoading ? (
+                                <tr>
+                                    <td colSpan={6}>Cargando...</td>
+                                </tr>
+                            ) : error ? (
+                                <tr>
+                                    <td colSpan={6}>Error al cargar los usuarios</td>
+                                </tr>
+                            ) : isLoadingDelete ? (
+                                <tr>
+                                    <td colSpan={6}>Eliminando usuario...</td>
+                                </tr>
+                            ) : errorDelete ? (
+                                <tr>
+                                    <td colSpan={6}>Error al eliminar usuario</td>
+                                </tr>
+                            ) : data?.data.map(t => (
                                 <tr key={t.id}>
                                     <td>{t.nombre}</td>
                                     <td>{t.correo}</td>
                                     <td>{t.rol}</td>
                                     <td>{t.fechaNacimiento}</td>
-                                    
-                                    {t.coches.map((coche) => (
-                                        <td key={coche._id}>
-                                            {coche.marca} {coche.modelo}
-                                        </td>
-                                    ))}
+                                    <td>
+                                        {t.coches.map(coche => (
+                                            <div key={coche._id}>
+                                                {coche.marca} {coche.modelo}
+                                            </div>
+                                        ))}
+                                    </td>
                                     <td>
                                         <button onClick={() => botonVerUsuario(t.id)}>Ver</button>
                                         <button onClick={() => botonEditarUsuario(t.id)}>Editar</button>
                                         <button onClick={() => botonEliminarUsuario(t.id)}>Eliminar</button>
                                     </td>
                                 </tr>
-                            )}
+                            ))}
                         </tbody>
-
                     </TablaCoches>
                 </ContenedorLista>
             </ContenedorPagina>

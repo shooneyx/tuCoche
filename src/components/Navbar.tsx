@@ -1,17 +1,98 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router';
+import logo from '../assets/logo.svg';
+import fotousuario from '../assets/fotousuario.png';
+import { useState } from 'react';
+import useAuth from '../context/UseAuth';
 
 const Nav = styled.nav`
+    display: flex;
     background-color: #5CBEFF;
     color: #ffff;
+    justify-content: left;
+    align-items: center;
+    gap: 5px;
+    padding-left: 10px;
+
+img{
+    width: 30px;
+    height: auto;
+    object-fit: contain;
+}
+`
+const ContenedorDropdown = styled.div`
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
 `
 
+const BotonDropdown = styled.button`
+    background-color: #5CBEFF;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 24px;
+
+    img {
+        width: 30px;
+        height: auto;
+        object-fit: contain;
+    }
+`;
+
+const OpcionesDropdown = styled.div`
+    position: absolute;
+    top: 100%;
+    left: 0;
+    color: black;
+    background-color: white;
+    min-width: 120px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border: 1px solid #5CBEFF;
+    border-radius: 5px;
+`;
+const Opcion = styled.div`
+    padding: 10px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #eee;
+        color: black;
+    }
+`;
+
 function Navbar(){
+    const [menu, setMenu] = useState(false);
+    const { usuario } = useAuth();
+
     return(
         <>
             <Nav>
+                <img src={logo} alt="logopagina"></img>
+                <Link to="/home">Home</Link>
                 <Link to="/coches">Coches</Link>
                 <Link to="/usuarios">Usuarios</Link>
+                <ContenedorDropdown>
+                    <p>{usuario?.nombre || "Usuario"}</p>
+                    <BotonDropdown onClick={() => setMenu(!menu)}>
+                        <img src={fotousuario} alt="imagendefaultusuario"></img>▾
+                    </BotonDropdown>
+
+                    {menu && (
+                        <OpcionesDropdown>
+                            <Opcion>Inicio</Opcion>
+                            <Opcion>Perfil</Opcion>
+                            <Opcion>Cerrar sesión</Opcion>
+                        </OpcionesDropdown>
+                    )}
+                </ContenedorDropdown>
             </Nav>
             
         </>

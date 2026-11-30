@@ -9,10 +9,10 @@ function useAuth(){
         throw new Error ("No tiene autorización");
     } 
 
-    const {token, setToken} = datosToken;
+   const {token, setToken, usuario, setUsuario} = datosToken;
 
     return(
-        {token, setToken}
+        {token, setToken, usuario, setUsuario}
     )
 }
 export default useAuth;

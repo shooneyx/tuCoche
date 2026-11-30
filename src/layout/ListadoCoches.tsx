@@ -2,8 +2,8 @@ import styled from "@emotion/styled";
 import Navbar from "../components/Navbar";
 import useGet from "../components/CRUD/GET";
 import useDelete from "../components/CRUD/DELETE";
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router";
 
 const ContenedorPagina = styled.div`
     display: grid;
@@ -64,9 +64,23 @@ type RespuestaCoche = { //usamos los links del servidor para usarlos en un boton
 
 
 function ListadoCoches(){
+    const [buscador, setBuscador] = useState("");
+    const [busquedaAuto, setBusquedaAuto] = useState("");
     const [url, setUrl] = useState("http://localhost:3000/coches");
-    const { data, isLoading, error } = useGet<RespuestaCoche>(url);
+    //encodeURIComponent: Codifica el texto buscado para que los espacios y caracteres especiales no den problemas en la url
+    const urlBusqueda = busquedaAuto ? `http://localhost:3000/coches?q=${encodeURIComponent(busquedaAuto)}`: url;
+
+    const { data, isLoading, error } = useGet<RespuestaCoche>(urlBusqueda);
     const { DELETE, isLoadingDelete, errorDelete } = useDelete();
+
+    useEffect(() => {
+        const temp = setTimeout(() => {
+            setBusquedaAuto(buscador);
+        }, 400);
+
+        return () => clearTimeout(temp);
+
+    }, [buscador]);
 
     const next = () => {
         const dataNext = data?.links.next;
@@ -108,21 +122,25 @@ function ListadoCoches(){
         }
     }
 
-    if (isLoading) return <p>Cargando...</p>;
-    if (error) return <p>Error: {error}</p>;
-    if (isLoadingDelete) return <p>Cargando...</p>;
-    if (errorDelete) return <p>Error: {errorDelete}</p>;
-
     return(
         <>  
             <ContenedorPagina>
                 <Navbar />
+                <div>
+                    <form>
+                        <input
+                            placeholder="Buscar"
+                            value={buscador}
+                            onChange={(e) => setBuscador(e.target.value)}
+                        />
+                    </form>
+                </div>
+                
                 <ContenedorLista>
                     <button onClick={botonNuevoCoche}>Añadir coche</button>
                     <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
                     <button onClick={next} disabled={!data?.links.next}>Next</button>
-                    {/* panel con lista de coches -> si tiene coche muestra coches, si no tiene ninguno muestra mensaje
-                    aun no tiene coches a su nombre */}
+                    
                     <TablaCoches>
                         <thead>
                             <tr>
@@ -138,24 +156,40 @@ function ListadoCoches(){
                             </tr>
                         </thead>
                         <tbody>
-                            {data?.data.map(t => 
-                                <tr key={t._id}>
-                                    <td>{t.marca}</td>
-                                    <td>{t.modelo}</td>
-                                    <td>{t.ano}</td>
-                                    <td>{t.precio}</td>
-                                    <td>{t.fechaMatriculacion}</td>
-                                    <td>{t.combustible}</td>
-                                    <td>{t.urlImagen}</td>
-                                    <td>{t.usuario}</td>
-                                    <td>
-                                        <button onClick={() => botonVerCoche(t._id)}>Ver</button>
-                                        <button onClick={() => botonEditarCoche(t._id)}>Editar</button>
-                                        <button onClick={() => botonEliminarCoche(t._id)}>Eliminar</button>
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
+                        {isLoading ? (
+                            <tr>
+                                <td colSpan={9}>Cargando...</td>
+                            </tr>
+                        ) : error ? (
+                            <tr>
+                                <td colSpan={9}>Error: {error}</td>
+                            </tr>
+                        ) : isLoadingDelete ? (
+                            <tr>
+                                <td colSpan={9}>Eliminando coche...</td>
+                            </tr>
+                        ) : errorDelete ? (
+                            <tr>
+                                <td colSpan={9}>Error: {errorDelete}</td>
+                            </tr>
+                        ) : data?.data.map(t => (
+                            <tr key={t._id}>
+                                <td>{t.marca}</td>
+                                <td>{t.modelo}</td>
+                                <td>{t.ano}</td>
+                                <td>{t.precio}</td>
+                                <td>{t.fechaMatriculacion}</td>
+                                <td>{t.combustible}</td>
+                                <td>{t.urlImagen}</td>
+                                <td>{t.usuario}</td>
+                                <td>
+                                    <button onClick={() => botonVerCoche(t._id)}>Ver</button>
+                                    <button onClick={() => botonEditarCoche(t._id)}>Editar</button>
+                                    <button onClick={() => botonEliminarCoche(t._id)}>Eliminar</button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
 
                     </TablaCoches>
                 </ContenedorLista>

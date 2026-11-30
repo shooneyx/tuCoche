@@ -37,7 +37,7 @@ function FormularioLogin(){
 
   const navegar = useNavigate();
 
-  const { setToken } = useAuth(); //(token)obtiene token actual | actualiza token | accede al conexto compartido entre componentes
+  const { setToken, setUsuario } = useAuth(); //(token)obtiene token actual | actualiza token | accede al conexto compartido entre componentes
 
   const enviarDatos = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,6 +54,7 @@ function FormularioLogin(){
 
       const respuestaUsuario = await POST(datos);
       setToken(respuestaUsuario.token);
+      setUsuario(respuestaUsuario.usuario);
 
       setCorreo("");
       setContrasena("");
