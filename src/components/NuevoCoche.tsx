@@ -34,7 +34,7 @@ function NuevoCoche( {datosAnteriores}:Props ){
     const [combustible, setCombustible] = useState(datosAnteriores?.combustible || ""); //estado -> input responsable 
     const [urlImagen, setUrlImagen] = useState(datosAnteriores?.urlImagen || ""); //estado -> input responsable 
 
-    const {POST, isLoading, error } = usePost<Coche, RespuestaCoche>("http://localhost:3000/coches/nuevo");
+    const {POST, isLoading, error } = usePost<Coche, RespuestaCoche>("http://localhost:3000/coches");
 
     const navegar = useNavigate();
 
