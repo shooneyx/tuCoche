@@ -22,9 +22,10 @@ type RespuestaUsuario = {
 }
 type DatosUsuario = {
   nombre: string,
+  contrasena: string,
   correo: string,
-  rol: string,
   fechaNacimiento?: string;
+  id?: string
 }
 
 function NuevoUsuario(){
@@ -49,11 +50,12 @@ function NuevoUsuario(){
 
         try {
             if (datos.nombre.trim() === "" || datos.correo.trim() === "" || datos.contrasena.trim() === "") {
-            return;
+                return;
             }
 
             await POST(datos);
 
+            setNombre("");
             setCorreo("");
             setContrasena("");
 

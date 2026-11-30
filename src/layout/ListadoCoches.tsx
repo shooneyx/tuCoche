@@ -92,6 +92,9 @@ function ListadoCoches(){
     const botonNuevoCoche = () =>{
         navegar("/coches/nuevo")
     }
+    const botonVerCoche = (id: string) =>{
+        navegar(`/coches/${id}`)
+    }
     const botonEditarCoche = (id: string) => {
         navegar(`/coches/${id}/editar`);
     }
@@ -146,7 +149,7 @@ function ListadoCoches(){
                                     <td>{t.urlImagen}</td>
                                     <td>{t.usuario}</td>
                                     <td>
-                                        <button>Ver</button>
+                                        <button onClick={() => botonVerCoche(t._id)}>Ver</button>
                                         <button onClick={() => botonEditarCoche(t._id)}>Editar</button>
                                         <button onClick={() => botonEliminarCoche(t._id)}>Eliminar</button>
                                     </td>

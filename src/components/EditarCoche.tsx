@@ -34,7 +34,7 @@ function EditarCoche( ){
 
     const { id } = useParams();
     const {data, isLoading, error } = useGet<Coche>(`http://localhost:3000/coches/${id}`); //datos anteriroes guardados en data
-    const {PUT, isLoadingPut, errorPut } = usePut<Coche, RespuestaCoche>(`http://localhost:3000/coches/${id}/editar`);
+    const {PUT, isLoadingPut, errorPut } = usePut<Coche, RespuestaCoche>(`http://localhost:3000/coches`);
 
     const navegar = useNavigate();
 
@@ -88,7 +88,7 @@ function EditarCoche( ){
             navegar("/coches");
 
         } catch (err) {
-            console.error("No se pudo guardar la tarea", err);
+            console.error("No se pudo guardar el coche", err);
         }
     };
 
@@ -172,7 +172,7 @@ function EditarCoche( ){
                     </div>
                     </form>
                 </div>
-                : <p>No se han encontrado la tarea que busca</p>
+                : <p>No se han encontrado el coche que busca</p>
                 }
         </div>
         </>

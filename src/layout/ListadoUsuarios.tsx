@@ -100,6 +100,9 @@ function ListadoUsuarios(){
     const botonNuevoUsuario = () =>{
         navegar("/usuarios/nuevo")
     }
+    const botonVerUsuario = (id: string) =>{
+        navegar(`/usuarios/${id}`)
+    }
     const botonEditarUsuario = (id: string) => {
         navegar(`/usuarios/${id}/editar`);
     }
@@ -153,6 +156,7 @@ function ListadoUsuarios(){
                                         </td>
                                     ))}
                                     <td>
+                                        <button onClick={() => botonVerUsuario(t.id)}>Ver</button>
                                         <button onClick={() => botonEditarUsuario(t.id)}>Editar</button>
                                         <button onClick={() => botonEliminarUsuario(t.id)}>Eliminar</button>
                                     </td>
