@@ -3,14 +3,14 @@ import useAuth from "../../context/UseAuth";
 
 //T --> represneta datos enviados, R --> datos recibidos
 function usePut<T, R>(url:string) {
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const [isLoadingPut, setIsLoadingPut] = useState(false);
+    const [errorPut, setErrorPut] = useState<string | null>(null);
 
     const { token } = useAuth();
 
     async function PUT(datos:T){
-        setIsLoading(true);
-        setError(null);
+        setIsLoadingPut(true);
+        setErrorPut(null);
 
         try{
             const respuesta = await fetch(url, {
@@ -28,13 +28,13 @@ function usePut<T, R>(url:string) {
 
         } catch(err){
             const mensaje = err instanceof Error ? err.message : "Error al hacer PUT";
-            setError(mensaje);
+            setErrorPut(mensaje);
             throw err;
         } finally {
-            setIsLoading(false);
+            setIsLoadingPut(false);
         }
     }
 
-return { PUT, isLoading, error }}
+return { PUT, isLoadingPut, errorPut }}
 
 export default usePut;

@@ -42,7 +42,7 @@ const TablaCoches = styled.table`
     }
 `
 type Coche = {
-    id: string;
+    _id: string;
     marca: string;
     modelo: string;
     ano: number;
@@ -135,8 +135,8 @@ function ListadoCoches(){
                             </tr>
                         </thead>
                         <tbody>
-                            {data?.data.map(t =>
-                                <tr key={t.id}>
+                            {data?.data.map(t => 
+                                <tr key={t._id}>
                                     <td>{t.marca}</td>
                                     <td>{t.modelo}</td>
                                     <td>{t.ano}</td>
@@ -147,8 +147,8 @@ function ListadoCoches(){
                                     <td>{t.usuario}</td>
                                     <td>
                                         <button>Ver</button>
-                                        <button onClick={() => botonEditarCoche(t.id)}>Editar</button>
-                                        <button onClick={() => botonEliminarCoche(t.id)}>Eliminar</button>
+                                        <button onClick={() => botonEditarCoche(t._id)}>Editar</button>
+                                        <button onClick={() => botonEliminarCoche(t._id)}>Eliminar</button>
                                     </td>
                                 </tr>
                             )}

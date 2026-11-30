@@ -6,7 +6,7 @@ import Registro from './components/Registro';
 import Logout from './components/Logout';
 
 import ListadoCoches from './layout/ListadoCoches';
-import EditarCoche from './components/EditarCoches';
+import EditarCoche from './components/EditarCoche';
 import NuevoCoche from './components/NuevoCoche';
 import TarjetaCoche from './components/TarjetaCoche';
 

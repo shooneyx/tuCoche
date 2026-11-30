@@ -1,0 +1,181 @@
+import { useNavigate } from "react-router";
+import usePut from "./CRUD/PUT";
+import useGet from "./CRUD/GET";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router";
+
+type Coche = {
+    marca: string,
+    modelo: string,
+    ano: number,
+    precio: number,
+    fechaMatriculacion: string,
+    combustible: string,
+    urlImagen?: string | null,
+    id?: string,
+}
+
+type RespuestaCoche = { //usamos los links del servidor para usarlos en un boton para la tabla
+    links: {
+        prev: string | null;
+        next: string | null;
+    }
+    data: Coche[];
+};
+
+function EditarCoche( ){
+    const [marca, setMarca] = useState(""); 
+    const [modelo, setModelo] = useState(""); 
+    const [ano, setAno] = useState("");
+    const [precio, setPrecio] = useState("");
+    const [fechaMatriculacion, setFechaMatriculacion] = useState("");
+    const [combustible, setCombustible] = useState(""); 
+    const [urlImagen, setUrlImagen] = useState(""); 
+
+    const { id } = useParams();
+    const {data, isLoading, error } = useGet<Coche>(`http://localhost:3000/coches/${id}`); //datos anteriroes guardados en data
+    const {PUT, isLoadingPut, errorPut } = usePut<Coche, RespuestaCoche>(`http://localhost:3000/coches/${id}/editar`);
+
+    const navegar = useNavigate();
+
+    //para traer el los datos anteriores del get y cambiamos el estado de ellos para ya etsar rellenados
+    useEffect(() => {
+        if (data) {
+            setMarca(data.marca);
+            setModelo(data.modelo);
+            setAno(data.ano.toString());
+            setPrecio(data.precio.toString());
+            setFechaMatriculacion(data.fechaMatriculacion);
+            setCombustible(data.combustible);
+            setUrlImagen(data.urlImagen || "");
+        }
+    }, [data]);
+
+    const guardarCoche = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        if (!id) return;
+        const datos: Coche = {
+            id,
+            marca, 
+            modelo, 
+            ano: Number(ano),
+            precio: Number(precio), 
+            fechaMatriculacion,
+            combustible,
+            urlImagen
+        }
+
+        try {
+            //1º valida
+            if (datos.marca.trim() === "" || datos.modelo.trim() === "" || datos.ano < 1885  || datos.precio <= 0 || datos.fechaMatriculacion.trim() === "" || datos.combustible.trim() === "") {
+                return;
+            }
+
+            //2º espera a los datos de post
+            await PUT(datos);
+
+            //3º limpia pantalla
+            setMarca("");
+            setModelo("");
+            setAno("");
+            setPrecio("");
+            setFechaMatriculacion("");
+            setCombustible("");
+            setUrlImagen("");
+
+             //4º redirige a panel coches
+            navegar("/coches");
+
+        } catch (err) {
+            console.error("No se pudo guardar la tarea", err);
+        }
+    };
+
+    const botonVolver = () =>{
+        navegar("/coches")
+    }
+
+    if (error) return <p>Error: {error}</p>;
+
+    if (isLoadingPut) return <p>Cargando...</p>;
+    if (errorPut) return <p>Error: {errorPut}</p>;
+
+    return (
+        <>
+        <div>
+            {isLoading ?
+                <p>Cargando...</p>
+                : data ?
+                <div>
+                    <h1>Formulario</h1>
+                    <form onSubmit={guardarCoche}>
+                    <div>
+                        <label>
+                        Marca
+                        <input
+                            value={marca}
+                            onChange={(e) => setMarca(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Modelo
+                        <input
+                            value={modelo}
+                            onChange={(e) => setModelo(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Año de Creación del Coche
+                        <input
+                            value={ano}
+                            onChange={(e) => setAno(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Precio
+                        <input
+                            value={precio}
+                            onChange={(e) => setPrecio(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Fecha de Matriculación
+                        <input
+                            value={fechaMatriculacion}
+                            onChange={(e) => setFechaMatriculacion(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Combustible
+                        <input
+                            value={combustible}
+                            onChange={(e) => setCombustible(e.target.value)}
+                        />
+                        </label>
+
+                        <label>
+                        Añade una imagen del coche
+                        <input
+                            value={urlImagen}
+                            onChange={(e) => setUrlImagen(e.target.value)}
+                        />
+                        </label>
+
+                        <button type="button" onClick={botonVolver}>Volver</button>
+                        <button type="submit">Guardar</button>
+                    </div>
+                    </form>
+                </div>
+                : <p>No se han encontrado la tarea que busca</p>
+                }
+        </div>
+        </>
+    );
+}
+export default EditarCoche;
