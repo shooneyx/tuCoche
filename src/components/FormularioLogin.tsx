@@ -60,7 +60,7 @@ function FormularioLogin(){
       setCorreo("");
       setContrasena("");
 
-      navegar("/coches")
+      navegar("/home")
 
     } catch (err) {
       console.error("No se ha podido hacer", err);
