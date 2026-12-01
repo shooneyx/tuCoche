@@ -180,6 +180,14 @@ function ListadoCoches(){
                             <tr>
                                 <td colSpan={9}>Error: {errorDelete}</td>
                             </tr>
+                        ) : data?.data.length === 0 && busquedaAuto ? (
+                                <tr>
+                                    <td colSpan={6}>No se encontraron coches</td>
+                                </tr>
+                            ) : data?.data.length === 0 ? (
+                                <tr>
+                                    <td colSpan={6}>No hay coches registrados</td>
+                                </tr>
                         ) : data?.data.map(t => (
                             <tr key={t._id}>
                                 <td>{t.marca}</td>

@@ -3,7 +3,6 @@ import RutaPrivadas from './context/RutasPrivadas';
 
 import Login from './components/Login';
 import Registro from './components/Registro';
-import Logout from './components/Logout';
 
 import ListadoCoches from './layout/ListadoCoches';
 import EditarCoche from './components/EditarCoche';
@@ -34,7 +33,6 @@ function App(){
           {/* RUTAS PRIVADAS */}
           <Route element={<RutaPrivadas />}>
               <Route path="/home" element={<Home />} />
-              <Route path="/logout" element={<Logout />} />
 
               {/* COLECCION COCHES */}
                 <Route path="/coches" element={<ListadoCoches />} />

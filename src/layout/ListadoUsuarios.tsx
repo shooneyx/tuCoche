@@ -182,6 +182,14 @@ function ListadoUsuarios(){
                                 <tr>
                                     <td colSpan={6}>Error al eliminar usuario</td>
                                 </tr>
+                            ) : data?.data.length === 0 && busquedaAuto ? (
+                                <tr>
+                                    <td colSpan={6}>No se encontraron usuarios</td>
+                                </tr>
+                            ) : data?.data.length === 0 ? (
+                                <tr>
+                                    <td colSpan={6}>No hay usuarios registrados</td>
+                                </tr>
                             ) : data?.data.map(t => (
                                 <tr key={t.id}>
                                     <td>{t.nombre}</td>

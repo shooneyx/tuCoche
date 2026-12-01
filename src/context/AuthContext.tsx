@@ -27,7 +27,6 @@ function AuthProvider({children}:Props){
     const [token, setToken] = useState<string | null>(() => { 
         return localStorage.getItem("token"); //para guardar el token por si recargas la pagina
     });
-
     useEffect(() => {
         if (usuario !== null) {
             localStorage.setItem("usuario", JSON.stringify(usuario));

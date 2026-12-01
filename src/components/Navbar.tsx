@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { Link, useNavigate } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import logo from '../assets/logo.svg';
 import fotousuario from '../assets/fotousuario.png';
 import { useState } from 'react';
@@ -15,12 +15,26 @@ const Nav = styled.nav`
     gap: 5px;
     padding-left: 10px;
 
-img{
-    width: 30px;
-    height: auto;
-    object-fit: contain;
-}
+    img{
+        width: 30px;
+        height: auto;
+        object-fit: contain;
+    }
 `
+
+const Enlace = styled(NavLink)`
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+
+    &.active {
+        background-color: white;
+        color: #5CBEFF;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+`;
+
 const ContenedorDropdown = styled.div`
     position: relative;
     display: flex;
@@ -114,9 +128,9 @@ function Navbar(){
         <>
             <Nav>
                 <img src={logo} alt="logopagina"></img>
-                <Link to="/home">Home</Link>
-                <Link to="/coches">Coches</Link>
-                <Link to="/usuarios">Usuarios</Link>
+                <Enlace to="/home">Home</Enlace>
+                <Enlace to="/coches">Coches</Enlace>
+                <Enlace to="/usuarios">Usuarios</Enlace>
                 <ContenedorDropdown>
                     <p>{usuario?.nombre || "Usuario"}</p>
                     <BotonDropdown onClick={() => setMenu(!menu)}>
