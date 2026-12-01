@@ -38,9 +38,9 @@ function PerfilUsuario(){
                     </div>
                     <div>
                         <h1>Tus datos</h1>
-                        <p>{data?.nombre}</p>
-                        <p>{data?.correo}</p>
-                        <p>{data?.fechaNacimiento?.split("T")[0]}</p>
+                        <p>Nombre: {data?.nombre}</p>
+                        <p>Correo: {data?.correo}</p>
+                        <p>Fecha de Nacimiento: {data?.fechaNacimiento?.split("T")[0]}</p>
                         
                     </div>
                 </div>

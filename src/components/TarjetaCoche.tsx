@@ -1,5 +1,5 @@
 import useGet from "./CRUD/GET";
-import fotousuario from '../assets/fotousuario.png';
+import iconocoche from "../assets/iconocoche.webp"
 import Navbar from "./Navbar";
 import { useParams } from "react-router";
 
@@ -28,19 +28,18 @@ function TarjetaCoche(){
                 <div>
                     <Navbar />
                     <div>
-                        <img src={fotousuario} alt="icono default usuario"></img>
+                        <img src={iconocoche} alt="icono default coche"></img>
                     </div>
                     <div>
                         <h1>Datos del Coche</h1>
-                        <p>{data?.marca}</p>
-                        <p>{data?.modelo}</p>
-                        <p>{data?.ano}</p>
-                        <p>{data?.precio}</p>
-                        <p>{data?.fechaMatriculacion}</p>
-                        <p>{data?.combustible}</p>
+                        <p>Marca: {data?.marca}</p>
+                        <p>Modelo: {data?.modelo}</p>
+                        <p>Año de creación: {data?.ano}</p>
+                        <p>Precio: {data?.precio}</p>
+                        <p>Fecha de Matriculación: {data?.fechaMatriculacion}</p>
+                        <p>Tipo de combustible: {data?.combustible}</p>
                         <p>{data?.urlImagen}</p>
 
-                    
                     </div>
                 </div>
             }
