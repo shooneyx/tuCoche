@@ -3,17 +3,26 @@ import useGet from "./CRUD/GET";
 import fotousuario from '../assets/fotousuario.png';
 import Navbar from "./Navbar";
 
-type DatosUsuario = {
+type Usuario = {
+    id: string;
     nombre: string,
     correo: string,
     rol: string,
     fechaNacimiento?: string;
-    id?: string;
+    coches: Coche[];
 }
+type Coche = {
+    _id: string;
+    marca: string;
+    modelo: string;
+    ano: number;
+    precio: number;
+    combustible: string;
+};
 
 function PerfilUsuario(){
     const { usuario } = useAuth();
-    const {data, isLoading, error } = useGet<DatosUsuario>(`http://localhost:3000/usuarios/${usuario?.id}`); //datos anteriroes guardados en data
+    const {data, isLoading, error } = useGet<Usuario>(`http://localhost:3000/usuarios/${usuario?.id}`); //datos anteriroes guardados en data
 
     return(
         <>
@@ -32,8 +41,6 @@ function PerfilUsuario(){
                         <p>{data?.nombre}</p>
                         <p>{data?.correo}</p>
                         <p>{data?.fechaNacimiento?.split("T")[0]}</p>
-
-                    
                         
                     </div>
                 </div>

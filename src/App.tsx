@@ -13,8 +13,10 @@ import PerfilUsuario from './components/PerfilUsuario';
 import EditarUsuario from './components/EditarUsuario';
 import ListadoUsuarios from './layout/ListadoUsuarios';
 import NuevoUsuario from './components/NuevoUsuario';
+import TarjetaUsuario from './components/TarjetaUsuario';
 
 import PaginaNoEncontrada from './components/PaginaNoEncontrada';
+
 
 function App(){
   return(
@@ -36,6 +38,7 @@ function App(){
             <Route path="/perfil" element={<PerfilUsuario />} />
             <Route path="/usuarios" element={<ListadoUsuarios />} />
             <Route path="/usuarios/nuevo" element={<NuevoUsuario />} />
+            <Route path="/usuarios/:id" element={<TarjetaUsuario />} />
             <Route path="/usuarios/:id/editar" element={<EditarUsuario />} />
           
           {/* ERROR 404 -> SIN CONEXION */}
