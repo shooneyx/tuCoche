@@ -16,14 +16,18 @@ import NuevoUsuario from './components/NuevoUsuario';
 import TarjetaUsuario from './components/TarjetaUsuario';
 
 import PaginaNoEncontrada from './components/PaginaNoEncontrada';
+import Home from './layout/Home';
 
 
 function App(){
   return(
       <>
         <Routes>
+          {/* Pagina inicio */}
+            <Route path="/" element={<Navigate to="/home" />} />
+            <Route path="/home" element={<Home />} />
+
           {/* AUTENTICACION */}
-            <Route path="/" element={<Navigate to="/login" />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
             <Route path="/logout" element={<Logout />} />
