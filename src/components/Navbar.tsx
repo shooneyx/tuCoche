@@ -5,11 +5,15 @@ import fotousuario from '../assets/fotousuario.png';
 import { useState } from 'react';
 import useAuth from '../context/UseAuth';
 import usePost from './CRUD/POST';
+import type { Theme } from '@emotion/react';
+
+const colores = (propiedad: keyof Theme['colors']) =>
+    ({ theme }: { theme: Theme }) => theme.colors[propiedad];
 
 const Nav = styled.nav`
     display: flex;
-    background-color: #5CBEFF;
-    color: #ffff;
+    background-color: ${colores('fondoAzul')};
+    color: ${colores('letrasBlancas')};
     justify-content: left;
     align-items: center;
     gap: 5px;
@@ -24,12 +28,12 @@ const Nav = styled.nav`
 
 const Enlace = styled(NavLink)`
     text-decoration: none;
-    color: white;
+    color: ${colores('letrasBlancas')};
     padding: 10px;
 
     &.active {
-        background-color: white;
-        color: #5CBEFF;
+        color: ${colores('letrasBlancas')};
+        background-color: ${colores('fondoAzul')};
         border-radius: 5px;
         font-weight: bold;
     }
@@ -44,8 +48,8 @@ const ContenedorDropdown = styled.div`
 `
 
 const BotonDropdown = styled.button`
-    background-color: #5CBEFF;
-    color: white;
+    background-color: ${colores('fondoAzul')};
+    color: ${colores('letrasBlancas')};
     border: none;
     padding: 10px 20px;
     cursor: pointer;
@@ -65,8 +69,8 @@ const OpcionesDropdown = styled.div`
     position: absolute;
     top: 100%;
     left: 0;
-    color: black;
-    background-color: white;
+    color: ${colores('letrasNegras')};
+    background-color: ${colores('fondoBlanco')};
     min-width: 120px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     z-index: 1;
@@ -78,8 +82,8 @@ const Opcion = styled.div`
     cursor: pointer;
 
     &:hover {
-        background-color: #eee;
-        color: black;
+        background-color: ${colores('fondoBlanco')};
+        color: ${colores('letrasNegras')};
     }
 `;
 
