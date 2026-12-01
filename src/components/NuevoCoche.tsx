@@ -132,7 +132,7 @@ function NuevoCoche( {datosAnteriores}:Props ){
                     </label>
 
                     <label>
-                        Precio (€)
+                        Precio(€)
                         <input
                             type="number"
                             value={precio}
@@ -170,7 +170,7 @@ function NuevoCoche( {datosAnteriores}:Props ){
                     </label>
 
                     <label>
-                        URL de una imagen del coche
+                        Añade una imagen del coche
                         <input
                             type="url"
                             value={urlImagen}

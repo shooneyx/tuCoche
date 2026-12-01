@@ -119,6 +119,9 @@ function EditarCoche( ){
                         <input
                             value={marca}
                             onChange={(e) => setMarca(e.target.value)}
+                            required
+                            minLength={2}
+                            maxLength={40}
                         />
                         </label>
 
@@ -127,44 +130,67 @@ function EditarCoche( ){
                         <input
                             value={modelo}
                             onChange={(e) => setModelo(e.target.value)}
+                            required
+                            minLength={1}
+                            maxLength={60}
                         />
                         </label>
 
                         <label>
                         Año de Creación del Coche
                         <input
+                            type="number"
                             value={ano}
                             onChange={(e) => setAno(e.target.value)}
+                            required
+                            min={1886}
+                            max={2100}
+                            step={1}
                         />
                         </label>
 
                         <label>
-                        Precio
+                        Precio(€)
                         <input
+                            type="number"
                             value={precio}
                             onChange={(e) => setPrecio(e.target.value)}
+                            required
+                            min={0}
+                            step="any"
                         />
                         </label>
 
                         <label>
                         Fecha de Matriculación
                         <input
+                            type="date"
                             value={fechaMatriculacion}
                             onChange={(e) => setFechaMatriculacion(e.target.value)}
+                            required
+                            max={new Date().toISOString().split("T")[0]}
                         />
                         </label>
 
                         <label>
                         Combustible
-                        <input
-                            value={combustible}
-                            onChange={(e) => setCombustible(e.target.value)}
-                        />
+                            <select
+                                value={combustible}
+                                onChange={(e) => setCombustible(e.target.value)}
+                                required
+                            >
+                                <option value="">Selecciona un combustible</option>
+                                <option value="gasolina">Gasolina</option>
+                                <option value="diesel">Diésel</option>
+                                <option value="electrico">Eléctrico</option>
+                                <option value="hibrido">Híbrido</option>
+                            </select>
                         </label>
 
                         <label>
                         Añade una imagen del coche
                         <input
+                            type="url"
                             value={urlImagen}
                             onChange={(e) => setUrlImagen(e.target.value)}
                         />

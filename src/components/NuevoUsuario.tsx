@@ -86,6 +86,9 @@ function NuevoUsuario(){
                 <input
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
+                    minLength={2}
+                    maxLength={50}
+                    required
                 />
                 </label>
 
@@ -94,6 +97,8 @@ function NuevoUsuario(){
                 <input
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
+                    maxLength={254}
+                    required
                 />
                 </label>
 
@@ -102,6 +107,10 @@ function NuevoUsuario(){
                 <input
                     value={contrasena}
                     onChange={(e) => setContrasena(e.target.value)}
+                    minLength={8}
+                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}"
+                    title="Debe contener al menos una mayúscula, una minúscula, un número y un carácter especial"
+                    required
                 />
                 </label>
 
