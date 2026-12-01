@@ -84,6 +84,7 @@ function NuevoUsuario(){
                 <label>
                 Nombre
                 <input
+                    type="text"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     minLength={2}
@@ -95,6 +96,7 @@ function NuevoUsuario(){
                 <label>
                 Correo
                 <input
+                    type="email"
                     value={correo}
                     onChange={(e) => setCorreo(e.target.value)}
                     maxLength={254}
@@ -105,6 +107,7 @@ function NuevoUsuario(){
                 <label>
                 Contraseña
                 <input
+                    type="password"
                     value={contrasena}
                     onChange={(e) => setContrasena(e.target.value)}
                     minLength={8}

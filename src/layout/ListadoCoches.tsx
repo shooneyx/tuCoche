@@ -58,6 +58,10 @@ type RespuestaCoche = { //usamos los links del servidor para usarlos en un boton
         prev: string | null;
         next: string | null;
     }
+    meta: {
+        total: number;
+        page: number;
+    }
     data: Coche[];
 };
 
@@ -139,7 +143,11 @@ function ListadoCoches(){
                 <ContenedorLista>
                     <button onClick={botonNuevoCoche}>Añadir coche</button>
                     <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
+                    <span>{data?.meta.page ?? 1}</span>
                     <button onClick={next} disabled={!data?.links.next}>Next</button>
+                    <p>
+                        Mostrando {data?.data.length ?? 0} de {data?.meta.total ?? 0} coches
+                    </p>
                     
                     <TablaCoches>
                         <thead>

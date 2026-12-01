@@ -64,6 +64,10 @@ type RespuestaUsuario = {
         prev: string | null;
         next: string | null;
     }
+    meta: {
+        total: number;
+        page: number;
+    }
     token: string,
     data: Usuario[];
 }
@@ -145,9 +149,11 @@ function ListadoUsuarios(){
                 <ContenedorLista>
                     <button onClick={botonNuevoUsuario}>Añadir usuario</button>
                     <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
+                    <span>{data?.meta.page ?? 1}</span>
                     <button onClick={next} disabled={!data?.links.next}>Next</button>
-                    {/* panel con lista de coches -> si tiene coche muestra coches, si no tiene ninguno muestra mensaje
-                    aun no tiene coches a su nombre */}
+                    <p>
+                        Mostrando {data?.data.length ?? 0} de {data?.meta.total ?? 0} coches
+                    </p>
                     <TablaCoches>
                         <thead>
                             <tr>

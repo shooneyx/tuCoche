@@ -117,6 +117,7 @@ function EditarCoche( ){
                         <label>
                         Marca
                         <input
+                            type="text"
                             value={marca}
                             onChange={(e) => setMarca(e.target.value)}
                             required
@@ -128,6 +129,7 @@ function EditarCoche( ){
                         <label>
                         Modelo
                         <input
+                            type="text"
                             value={modelo}
                             onChange={(e) => setModelo(e.target.value)}
                             required

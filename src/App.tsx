@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router';
+import RutaPrivadas from './context/RutasPrivadas';
 
 import Login from './components/Login';
 import Registro from './components/Registro';
@@ -23,30 +24,34 @@ function App(){
   return(
       <>
         <Routes>
-          {/* Pagina inicio */}
+          {/* PAGINA DEFAULT */}
             <Route path="/" element={<Navigate to="/login" />} />
-            <Route path="/home" element={<Home />} />
 
-          {/* AUTENTICACION */}
+          {/* RUTAS PUBLICAS */}
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
-            <Route path="/logout" element={<Logout />} />
 
-          {/* COLECCION COCHES */}
-            <Route path="/coches" element={<ListadoCoches />} />
-            <Route path="/coches/nuevo" element={<NuevoCoche />} />
-            <Route path="/coches/:id" element={<TarjetaCoche />} />
-            <Route path="/coches/:id/editar" element={<EditarCoche />} />
+          {/* RUTAS PRIVADAS */}
+          <Route element={<RutaPrivadas />}>
+              <Route path="/home" element={<Home />} />
+              <Route path="/logout" element={<Logout />} />
 
-          {/* COLECCION USUARIOS */}
-            <Route path="/perfil" element={<PerfilUsuario />} />
-            <Route path="/usuarios" element={<ListadoUsuarios />} />
-            <Route path="/usuarios/nuevo" element={<NuevoUsuario />} />
-            <Route path="/usuarios/:id" element={<TarjetaUsuario />} />
-            <Route path="/usuarios/:id/editar" element={<EditarUsuario />} />
-          
-          {/* ERROR 404 -> SIN CONEXION */}
-            <Route path="*" element={<PaginaNoEncontrada />} />
+              {/* COLECCION COCHES */}
+                <Route path="/coches" element={<ListadoCoches />} />
+                <Route path="/coches/nuevo" element={<NuevoCoche />} />
+                <Route path="/coches/:id" element={<TarjetaCoche />} />
+                <Route path="/coches/:id/editar" element={<EditarCoche />} />
+
+              {/* COLECCION USUARIOS */}
+                <Route path="/perfil" element={<PerfilUsuario />} />
+                <Route path="/usuarios" element={<ListadoUsuarios />} />
+                <Route path="/usuarios/nuevo" element={<NuevoUsuario />} />
+                <Route path="/usuarios/:id" element={<TarjetaUsuario />} />
+                <Route path="/usuarios/:id/editar" element={<EditarUsuario />} />
+              
+              {/* ERROR 404 -> SIN CONEXION */}
+                <Route path="*" element={<PaginaNoEncontrada />} />
+          </Route>
         </Routes>
     </>
   )

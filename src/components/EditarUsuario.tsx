@@ -91,6 +91,7 @@ function EditarUsuario(){
                         <label>
                         Nombre
                         <input
+                            type="text"
                             value={nombre}
                             onChange={(e) => setNombre(e.target.value)}
                             minLength={2}
@@ -103,6 +104,7 @@ function EditarUsuario(){
                         <label>
                         Correo
                         <input
+                            type="email"
                             value={correo}
                             onChange={(e) => setCorreo(e.target.value)}
                             maxLength={254}
@@ -113,6 +115,7 @@ function EditarUsuario(){
                         <label>
                         Contraseña
                         <input
+                            type="password"
                             value={contrasena}
                             onChange={(e) => setContrasena(e.target.value)}
                             minLength={8}

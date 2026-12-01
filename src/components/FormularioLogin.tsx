@@ -80,6 +80,7 @@ function FormularioLogin(){
               Correo
               <input
                 value={correo}
+                type="email"
                 onChange={(e) => setCorreo(e.target.value)}
                 maxLength={254}
                 required
@@ -90,6 +91,7 @@ function FormularioLogin(){
               Contraseña
               <input
                 value={contrasena}
+                type="password"
                 onChange={(e) => setContrasena(e.target.value)}
                 minLength={8}
                 pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}"
