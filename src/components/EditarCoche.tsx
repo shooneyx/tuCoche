@@ -109,7 +109,10 @@ function EditarCoche( ){
                 : data ?
                 <div>
                     <h1>Formulario</h1>
-                    <form onSubmit={guardarCoche}>
+                    <form 
+                    onSubmit={guardarCoche}
+                    onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
+                    >
                     <div>
                         <label>
                         Marca

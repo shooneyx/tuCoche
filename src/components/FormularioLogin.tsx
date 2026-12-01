@@ -20,6 +20,7 @@ type RespuestaUsuario = {
   usuario: DatosUsuario;
 }
 type DatosUsuario = {
+  id: string,
   nombre: string,
   correo: string,
   rol: string,
@@ -73,7 +74,7 @@ function FormularioLogin(){
     <>
       <div>
         <h1>Iniciar Sesión</h1>
-        <form onSubmit={enviarDatos}>
+        <form onSubmit={enviarDatos} onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}>
           <div>
             <label>
               Correo

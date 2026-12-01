@@ -83,7 +83,10 @@ function EditarUsuario(){
 
                 <div>
                     <h1>Registrarse</h1>
-                    <form onSubmit={enviarDatos}>
+                    <form 
+                        onSubmit={enviarDatos}
+                        onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
+                    >
                     <div>
                         <label>
                         Nombre

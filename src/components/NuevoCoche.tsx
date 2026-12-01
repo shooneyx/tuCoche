@@ -84,71 +84,103 @@ function NuevoCoche( {datosAnteriores}:Props ){
     if (isLoading) return <p>Cargando...</p>;
     if (error) return <p>Error: {error}</p>;
 
+    //funcion onkeydown -> // Evita que al pulsar Enter se envíe el formulario automáticamente
     return (
         <>
         <div>
             <h1>Formulario</h1>
-            <form onSubmit={guardarCoche}>
-            <div>
-                <label>
-                Marca
-                <input
-                    value={marca}
-                    onChange={(e) => setMarca(e.target.value)}
-                />
-                </label>
+            <form 
+            onSubmit={guardarCoche} 
+            onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
+            >
+                <div>
+                    <label>
+                        Marca
+                        <input
+                            type="text"
+                            value={marca}
+                            onChange={(e) => setMarca(e.target.value)}
+                            required
+                            minLength={2}
+                            maxLength={40}
+                        />
+                    </label>
 
-                <label>
-                Modelo
-                <input
-                    value={modelo}
-                    onChange={(e) => setModelo(e.target.value)}
-                />
-                </label>
+                    <label>
+                        Modelo
+                        <input
+                            type="text"
+                            value={modelo}
+                            onChange={(e) => setModelo(e.target.value)}
+                            required
+                            minLength={1}
+                            maxLength={60}
+                        />
+                    </label>
 
-                <label>
-                Año de Creación del Coche
-                <input
-                    value={ano}
-                    onChange={(e) => setAno(e.target.value)}
-                />
-                </label>
+                    <label>
+                        Año de fabricación
+                        <input
+                            type="number"
+                            value={ano}
+                            onChange={(e) => setAno(e.target.value)}
+                            required
+                            min={1886}
+                            max={2100}
+                            step={1}
+                        />
+                    </label>
 
-                <label>
-                Precio
-                <input
-                    value={precio}
-                    onChange={(e) => setPrecio(e.target.value)}
-                />
-                </label>
+                    <label>
+                        Precio (€)
+                        <input
+                            type="number"
+                            value={precio}
+                            onChange={(e) => setPrecio(e.target.value)}
+                            required
+                            min={0}
+                            step="any"
+                        />
+                    </label>
 
-                <label>
-                Fecha de Matriculación
-                <input
-                    value={fechaMatriculacion}
-                    onChange={(e) => setFechaMatriculacion(e.target.value)}
-                />
-                </label>
+                    <label>
+                        Fecha de matriculación
+                        <input
+                            type="date"
+                            value={fechaMatriculacion}
+                            onChange={(e) => setFechaMatriculacion(e.target.value)}
+                            required
+                            max={new Date().toISOString().split("T")[0]}
+                        />
+                    </label>
 
-                <label>
-                Combustible
-                <input
-                    value={combustible}
-                    onChange={(e) => setCombustible(e.target.value)}
-                />
-                </label>
+                    <label>
+                        Combustible
+                        <select
+                            value={combustible}
+                            onChange={(e) => setCombustible(e.target.value)}
+                            required
+                        >
+                            <option value="">Selecciona un combustible</option>
+                            <option value="gasolina">Gasolina</option>
+                            <option value="diesel">Diésel</option>
+                            <option value="electrico">Eléctrico</option>
+                            <option value="hibrido">Híbrido</option>
+                        </select>
+                    </label>
 
-                <label>
-                Añade una imagen del coche
-                <input
-                    value={urlImagen}
-                    onChange={(e) => setUrlImagen(e.target.value)}
-                />
-                </label>
+                    <label>
+                        URL de una imagen del coche
+                        <input
+                            type="url"
+                            value={urlImagen}
+                            onChange={(e) => setUrlImagen(e.target.value)}
+                        />
+                    </label>
 
-                <button onClick={botonVolver}>Volver</button>
-                <button type="submit">Guardar</button>
-            </div>
+                    <button onClick={botonVolver}>Volver</button>
+                    <button type="submit">Guardar</button>
+                </div>
             </form>
         </div>
         </>
