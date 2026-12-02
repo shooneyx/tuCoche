@@ -5,6 +5,7 @@ import useDelete from "../components/CRUD/DELETE";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import type { Theme } from "@emotion/react";
+import ModalEliminar from "../components/ModalELiminar";
 
 const colores = (propiedad: keyof Theme['colors']) =>
     ({ theme }: { theme: Theme }) => theme.colors[propiedad];
@@ -199,6 +200,9 @@ function ListadoCoches(){
     const { data, isLoading, error } = useGet<RespuestaCoche>(urlBusqueda);
     const { DELETE, isLoadingDelete, errorDelete } = useDelete();
 
+    const [modalVisible, setModalVisible] = useState(false);
+    const [cocheSeleccionado, setCocheSeleccionado] = useState<string | null>(null);
+
     useEffect(() => {
         const temp = setTimeout(() => {
             setBusquedaAuto(buscador);
@@ -246,6 +250,18 @@ function ListadoCoches(){
         }catch(err){
             console.error("No se pudo borrar la tarea", err);
         }
+    }
+    const abrirModalEliminar = (id: string) => {
+        setCocheSeleccionado(id);
+        setModalVisible(true);
+    }
+
+    const confirmarEliminar = async () => {
+        if (!cocheSeleccionado) return;
+
+        await botonEliminarCoche(cocheSeleccionado);
+        setModalVisible(false);
+        setCocheSeleccionado(null);
     }
 
     return(
@@ -325,7 +341,7 @@ function ListadoCoches(){
                                 <td>
                                     <button onClick={() => botonVerCoche(t._id)}>Ver</button>
                                     <button onClick={() => botonEditarCoche(t._id)}>Editar</button>
-                                    <button onClick={() => botonEliminarCoche(t._id)}>Eliminar</button>
+                                    <button onClick={() => abrirModalEliminar(t._id)}>Eliminar</button>
                                 </td>
                             </tr>
                         ))}
@@ -334,6 +350,13 @@ function ListadoCoches(){
                     </TablaCoches>
                 </ContenedorLista>
             </ContenedorPagina>
+
+            {modalVisible && (
+                <ModalEliminar
+                    onClose={() => setModalVisible(false)}
+                    onConfirmar={confirmarEliminar}
+                />
+            )}
         </>
     )
 }
