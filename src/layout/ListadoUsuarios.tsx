@@ -4,41 +4,161 @@ import useGet from "../components/CRUD/GET";
 import useDelete from "../components/CRUD/DELETE";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import type { Theme } from "@emotion/react";
+
+const colores = (propiedad: keyof Theme['colors']) =>
+    ({ theme }: { theme: Theme }) => theme.colors[propiedad];
 
 const ContenedorPagina = styled.div`
     display: grid;
-    grid-template-rows: 50px 1fr auto; //nav, main, footer
+    grid-template-rows: auto auto 1fr; /* nav, buscador, lista */
+`
+const Buscador = styled.div`
+    margin: 30px 50px 0 50px;
+
+    form {
+        margin: 0;
+    }
+
+    input {
+        width: 100%;
+        max-width: 420px;
+        box-sizing: border-box;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 16px;
+        font-family: inherit;
+        color: ${colores('colorLetraLogo')};
+        background-color: ${colores('fondoBlanco')};
+        border: 1px solid ${colores('fondoAzul')};
+        border-radius: 10px;
+    }
 
 `
 const ContenedorLista = styled.div`
-    margin: 30px 50px 10px 50px;
+    margin: 20px 50px 40px 50px;
     display: grid;
-    grid-template-rows: 50px, auto; //boton, panelLista
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    border-radius: 5px;
+    color: ${colores('colorLogo')};
 
     button{
-        background-color: #5CBEFF;
-        border-radius: 5px;
-        border: 1px solid #5CBEFF;
-        color: #ffff;
-        padding: 8px;
-        justify-self: start;
-        margin-bottom: 10px;
+        background-color: ${colores('colorLogo')};
+        border-radius: 6px;
+        border: none;
+        color: ${colores('letrasBlancas')};
+        padding: 8px 14px;
+        font-size: 14px;
+        font-weight: bold;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s;
+        text-align: center;
+
+        &:hover {
+            background-color: ${colores('fondoAzul')};
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
     }
 
 `
 const TablaCoches = styled.table`
-    border-collapse: collapse;
-    border: 1px solid #5CBEFF;
-    justify-content: center;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid ${colores('colorLogo')};
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 15px;
+    color: ${colores('colorLetraLogo')};
 
     th{
-        border: 1px solid #5CBEFF;
-        align-items: center;
+        background-color: ${colores('colorLogo')};
+        color: ${colores('letrasBlancas')};
+        text-align: left;
+        padding: 14px 12px;
+        font-size: 14px;
+        white-space: nowrap;
     }
 
     td{
-        padding-left: 5px;
-        border: 1px solid #5CBEFF;
+        padding: 12px;
+        border-bottom: 1px solid rgba(93, 166, 240, 0.15);
+    }
+
+    tbody tr:hover {
+        background-color: rgba(93, 166, 240, 0.15);
+    }
+
+    tbody tr:last-of-type td {
+        border-bottom: none;
+    }
+
+    //recortamos las urls largas
+    td:nth-of-type(7) {
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    td:last-of-type {
+        white-space: nowrap;
+    }
+
+    td button {
+        margin-right: 6px;
+        padding: 6px 12px;
+        background-color: ${colores('colorLogo')};
+
+        &:hover {
+            background-color: ${colores('fondoAzul')};
+        }
+    }
+
+    td button:nth-child(2) {
+        margin-right: 6px;
+        background-color: #e1c31e;
+
+        &:hover {
+            background-color: #bfa619;
+        }
+    }
+
+    td button:last-of-type {
+        margin-right: 0;
+        background-color: #dc2626;
+
+        &:hover {
+            background-color: #b91c1c;
+        }
+    }
+`
+const ListaBotones = styled.div`
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: ${colores('colorLogo')};
+
+    span {
+        min-width: 32px;
+        padding: 6px 10px;
+        font-weight: bold;
+        border-radius: 8px;
+    }
+
+    p {
+        margin: 0;
+        color: ${colores('colorLetraLogo')};
     }
 `
 type Coche = {
@@ -137,7 +257,7 @@ function ListadoUsuarios(){
         <>  
             <ContenedorPagina>
                 <Navbar />
-                <div>
+                <Buscador>
                     <form>
                         <input
                             placeholder="Buscar"
@@ -145,15 +265,17 @@ function ListadoUsuarios(){
                             onChange={(e) => setBuscador(e.target.value)}
                         />
                     </form>
-                </div>
+                </Buscador>
                 <ContenedorLista>
-                    <button onClick={botonNuevoUsuario}>Añadir usuario</button>
-                    <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
-                    <span>{data?.meta.page ?? 1}</span>
-                    <button onClick={next} disabled={!data?.links.next}>Next</button>
-                    <p>
-                        Mostrando {data?.data.length ?? 0} de {data?.meta.total ?? 0} coches
-                    </p>
+                    <ListaBotones>
+                        <button onClick={botonNuevoUsuario}>Añadir usuario</button>
+                        <button onClick={prev} disabled={!data?.links.prev}>Prev</button>
+                        <span>{data?.meta.page ?? 1}</span>
+                        <button onClick={next} disabled={!data?.links.next}>Next</button>
+                        <p>
+                            Mostrando {data?.data.length ?? 0} de {data?.meta.total ?? 0} coches
+                        </p>
+                    </ListaBotones>
                     <TablaCoches>
                         <thead>
                             <tr>

@@ -24,6 +24,10 @@ const Nav = styled.nav`
         height: auto;
         object-fit: contain;
     }
+
+    p{
+        font-size: 15px;
+    }
 `
 
 const Enlace = styled(NavLink)`
@@ -32,7 +36,7 @@ const Enlace = styled(NavLink)`
     padding: 10px;
 
     &.active {
-        color: ${colores('letrasBlancas')};
+        color: ${colores('colorLetraLogo')};
         background-color: ${colores('fondoAzul')};
         border-radius: 5px;
         font-weight: bold;
@@ -49,7 +53,7 @@ const ContenedorDropdown = styled.div`
 
 const BotonDropdown = styled.button`
     background-color: ${colores('fondoAzul')};
-    color: ${colores('letrasBlancas')};
+    color: ${colores('letrasBlancas')}; 
     border: none;
     padding: 10px 20px;
     cursor: pointer;
@@ -69,12 +73,12 @@ const OpcionesDropdown = styled.div`
     position: absolute;
     top: 100%;
     left: 0;
-    color: ${colores('letrasNegras')};
+    color: ${colores('colorLetraLogo')};
     background-color: ${colores('fondoBlanco')};
     min-width: 120px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     z-index: 1;
-    border: 1px solid #5CBEFF;
+    border: 1px solid ${colores('fondoAzul')};;
     border-radius: 5px;
 `;
 const Opcion = styled.div`
@@ -82,8 +86,8 @@ const Opcion = styled.div`
     cursor: pointer;
 
     &:hover {
-        background-color: ${colores('fondoBlanco')};
-        color: ${colores('letrasNegras')};
+        background-color: #f0eeee;
+        color: ${colores('colorLetraLogo')};
     }
 `;
 

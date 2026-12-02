@@ -3,6 +3,33 @@ import usePut from "./CRUD/PUT";
 import useGet from "./CRUD/GET";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
+import ContenedorForm from "../theme/ContenedorForm";
+import type { Theme } from '@emotion/react';
+import styled from "@emotion/styled";
+
+const colores = (propiedad: keyof Theme['colors']) => ({ theme }: { theme: Theme }) => theme.colors[propiedad];
+
+const Boton = styled.button`
+  background-color: ${colores('colorLogo')};
+  border: none;
+  border-radius: 4px;
+  color: ${colores('letrasBlancas')};
+  height: 52px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${colores('azulTabla')};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
 
 type Coche = {
     marca: string,
@@ -103,12 +130,12 @@ function EditarCoche( ){
 
     return (
         <>
-        <div>
+        <ContenedorForm>
             {isLoading ?
                 <p>Cargando...</p>
                 : data ?
                 <div>
-                    <h1>Formulario</h1>
+                    <h1>Editar Coche</h1>
                     <form 
                     onSubmit={guardarCoche}
                     onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
@@ -198,14 +225,14 @@ function EditarCoche( ){
                         />
                         </label>
 
-                        <button type="button" onClick={botonVolver}>Volver</button>
-                        <button type="submit">Guardar</button>
+                        <Boton type="submit">Guardar</Boton>
+                        <Boton type="button" onClick={botonVolver}>Volver</Boton>
                     </div>
                     </form>
                 </div>
                 : <p>No se han encontrado el coche que busca</p>
                 }
-        </div>
+        </ContenedorForm>
         </>
     );
 }

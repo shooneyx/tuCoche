@@ -1,14 +1,63 @@
 import { useState } from "react";
 import styled from '@emotion/styled';
-import {useNavigate } from 'react-router';
+import {useNavigate, Link } from 'react-router';
 import usePost from "./CRUD/POST";
+import type { Theme } from "@emotion/react";
+import ContenedorForm from "../theme/ContenedorForm";
+
+const colores = (propiedad: keyof Theme['colors']) =>
+  ({ theme }: { theme: Theme }) => theme.colors[propiedad];
+
+const Avatar = styled.div`
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 110px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 12px solid ${colores('bordeAzul')};
+  background-color: ${colores('colorLogo')};
+  color: ${colores('letrasBlancas')};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
 
 const Boton = styled.button`
-  background-color: #5CBEFF;
-  border: 1px solid #5CBEFF;
-  color: #ffff;
-  padding: 5px;
-`
+  background-color: ${colores('colorLogo')};
+  border: none;
+  border-radius: 4px;
+  color: ${colores('letrasBlancas')};
+  height: 52px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${colores('azulTabla')};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
+
+const EnlaceRegistro = styled(Link)`
+  color: ${colores('colorLogo')};
+  text-decoration: none;
+  align-self: center;
+
+  &:hover {
+    color: ${colores('azulTabla')};
+  }
+`;
+
+
 type Usuario = {
     nombre: string,
     correo: string,
@@ -66,11 +115,15 @@ function FormularioRegistro(){
 
     return (
         <>
-        <div>
+        <ContenedorForm>
+            <Avatar aria-hidden="true">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z" />
+                </svg>
+            </Avatar>
             <h1>Registrarse</h1>
-            <form onSubmit={enviarDatos}
-            onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
-            >
+            <form onSubmit={enviarDatos} onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}>
             <div>
                 <label>
                 Nombre
@@ -122,11 +175,13 @@ function FormularioRegistro(){
                 {isLoading && <p>Cargando...</p>}
                 {error && <p>Error: {error}</p>}
 
+                <EnlaceRegistro to="/login">Ya tienes una cuenta?</EnlaceRegistro>
+
                 <Boton type="submit">Registrar</Boton>
 
             </div>
             </form>
-        </div>
+        </ContenedorForm>
         </>
     );
 }

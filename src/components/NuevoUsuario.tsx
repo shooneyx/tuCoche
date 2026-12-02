@@ -2,13 +2,34 @@ import { useState } from "react";
 import styled from '@emotion/styled';
 import {useNavigate } from 'react-router';
 import usePost from "./CRUD/POST";
+import type { Theme } from '@emotion/react';
+import ContenedorForm from "../theme/ContenedorForm";
+
+const colores = (propiedad: keyof Theme['colors']) =>
+    ({ theme }: { theme: Theme }) => theme.colors[propiedad];
 
 const Boton = styled.button`
-  background-color: #5CBEFF;
-  border: 1px solid #5CBEFF;
-  color: #ffff;
-  padding: 5px;
-`
+  background-color: ${colores('colorLogo')};
+  border: none;
+  border-radius: 4px;
+  color: ${colores('letrasBlancas')};
+  height: 52px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${colores('azulTabla')};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
+
 type Usuario = {
     nombre: string,
     correo: string,
@@ -75,7 +96,7 @@ function NuevoUsuario(){
 
     return (
         <>
-        <div>
+        <ContenedorForm>
             <h1>Registrar nuevo usuario</h1>
             <form onSubmit={enviarDatos}
             onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
@@ -127,12 +148,13 @@ function NuevoUsuario(){
                     onChange={(e) => setFechaNacimiento(e.target.value)}
                 />
                 </label>
-                <Boton onClick={botonVolver}>Volver</Boton>
+                
                 <Boton type="submit">Registrar</Boton>
+                <Boton onClick={botonVolver}>Volver</Boton>
 
             </div>
             </form>
-        </div>
+        </ContenedorForm>
         </>
     );
 }

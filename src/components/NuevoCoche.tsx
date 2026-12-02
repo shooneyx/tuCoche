@@ -1,6 +1,34 @@
 import { useNavigate } from "react-router";
 import usePost from "./CRUD/POST";
 import { useState } from "react";
+import ContenedorForm from "../theme/ContenedorForm";
+import type { Theme } from '@emotion/react';
+import styled from "@emotion/styled";
+
+const colores = (propiedad: keyof Theme['colors']) =>
+    ({ theme }: { theme: Theme }) => theme.colors[propiedad];
+
+const Boton = styled.button`
+  background-color: ${colores('colorLogo')};
+  border: none;
+  border-radius: 4px;
+  color: ${colores('letrasBlancas')};
+  height: 52px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${colores('azulTabla')};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
 
 type Coche = {
     marca: string,
@@ -87,8 +115,8 @@ function NuevoCoche( {datosAnteriores}:Props ){
     //funcion onkeydown -> // Evita que al pulsar Enter se envíe el formulario automáticamente
     return (
         <>
-        <div>
-            <h1>Formulario</h1>
+        <ContenedorForm>
+            <h1>Crear nuevo Coche</h1>
             <form 
             onSubmit={guardarCoche} 
             onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
@@ -178,11 +206,12 @@ function NuevoCoche( {datosAnteriores}:Props ){
                         />
                     </label>
 
-                    <button onClick={botonVolver}>Volver</button>
-                    <button type="submit">Guardar</button>
+                    <Boton type="submit">Guardar</Boton>
+                    <Boton onClick={botonVolver}>Volver</Boton>
+
                 </div>
             </form>
-        </div>
+        </ContenedorForm>
         </>
     );
 }

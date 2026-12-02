@@ -2,6 +2,33 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import useGet from "./CRUD/GET";
 import usePut from "./CRUD/PUT";
+import styled from "@emotion/styled";
+import type { Theme } from '@emotion/react';
+import ContenedorForm from "../theme/ContenedorForm";
+
+const colores = (propiedad: keyof Theme['colors']) => ({ theme }: { theme: Theme }) => theme.colors[propiedad];
+
+const Boton = styled.button`
+  background-color: ${colores('colorLogo')};
+  border: none;
+  border-radius: 4px;
+  color: ${colores('letrasBlancas')};
+  height: 52px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: ${colores('azulTabla')};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
 
 type RespuestaUsuario = {
   mensaje: string,
@@ -76,13 +103,13 @@ function EditarUsuario(){
 
     return (
         <>
-            <div>
+            <ContenedorForm>
                 {isLoading ?
                 <p>Cargando...</p>
                 : data ?
 
                 <div>
-                    <h1>Registrarse</h1>
+                    <h1>Editar Usuario</h1>
                     <form 
                         onSubmit={enviarDatos}
                         onKeyDown={(e) => {if (e.key === "Enter") {e.preventDefault();}}}
@@ -136,15 +163,15 @@ function EditarUsuario(){
                         />
                         </label>
 
-                        <button type="button" onClick={botonVolver}>Volver</button>
-                        <button type="submit">Guardar cambios</button>
-
+                        <Boton type="submit">Guardar cambios</Boton>
+                        <Boton type="button" onClick={botonVolver}>Volver</Boton>
+                        
                     </div>
                     </form>
                 </div>
                 : <p>No se ha encontrado el usuario que busca</p>
                 }
-            </div>
+            </ContenedorForm>
         </>
     );
 }
