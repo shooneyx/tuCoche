@@ -247,6 +247,7 @@ function ListadoCoches(){
             await DELETE(`http://localhost:3000/coches/${id}`);
             //actualizamos la lista tras eliminarlo
             setUrl("http://localhost:3000/coches");
+            setBusquedaAuto(urlBusqueda);
         }catch(err){
             console.error("No se pudo borrar la tarea", err);
         }

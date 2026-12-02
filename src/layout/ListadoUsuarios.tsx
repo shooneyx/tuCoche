@@ -248,6 +248,7 @@ function ListadoUsuarios(){
             await DELETE(`http://localhost:3000/usuarios/${id}`);
             //actualizamos la lista tras eliminarlo
             setUrl("http://localhost:3000/usuarios");
+            setBusquedaAuto(urlBusqueda);
         }catch(err){
             console.error("No se pudo borrar la tarea", err);
         }
