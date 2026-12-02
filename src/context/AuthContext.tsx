@@ -11,6 +11,9 @@ type Token = {
     setToken: React.Dispatch<React.SetStateAction<string | null>>; 
     usuario: Usuario | null;
     setUsuario: React.Dispatch<React.SetStateAction<Usuario | null>>;
+    isAutenticado: boolean;                              
+    login: (token: string, usuario: Usuario) => void;  
+    logout: () => void; 
 }
 type Props = {
     children: React.ReactNode;
@@ -27,6 +30,10 @@ function AuthProvider({children}:Props){
     const [token, setToken] = useState<string | null>(() => { 
         return localStorage.getItem("token"); //para guardar el token por si recargas la pagina
     });
+    const [isAutenticado, setIsAutenticado] = useState<boolean>(() => {
+        return localStorage.getItem("token") !== null;
+    });
+
     useEffect(() => {
         if (usuario !== null) {
             localStorage.setItem("usuario", JSON.stringify(usuario));
@@ -44,8 +51,20 @@ function AuthProvider({children}:Props){
 
     },[token])
 
+    const login = (nuevoToken: string, nuevoUsuario: Usuario) => {
+        setToken(nuevoToken);
+        setUsuario(nuevoUsuario);
+        setIsAutenticado(true);
+    }
+
+    const logout = () => {
+        setToken(null);
+        setUsuario(null);
+        setIsAutenticado(false);
+    }
+
     return(
-        <AuthContext.Provider value={{token, setToken, usuario, setUsuario}}>
+        <AuthContext.Provider value={{token, setToken, usuario, setUsuario, isAutenticado, login, logout}}>
             {children}
         </AuthContext.Provider>
     )

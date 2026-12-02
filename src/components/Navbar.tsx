@@ -108,7 +108,7 @@ type DatosUsuario = {
 
 function Navbar(){
     const [menu, setMenu] = useState(false);
-    const { usuario, setToken, setUsuario } = useAuth();
+    const { usuario, logout } = useAuth();
 
     const navegar = useNavigate();
     const navegarPerfil = () => {
@@ -120,8 +120,7 @@ function Navbar(){
     const cerrarSesion = async () => {
         try {
             await POST();
-            setToken(null);
-            setUsuario(null);
+            logout();
             navegar("/login");
         } catch (err) {
             console.error("Error al cerrar sesión:", err);

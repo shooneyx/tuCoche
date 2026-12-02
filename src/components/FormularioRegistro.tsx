@@ -64,9 +64,6 @@ function FormularioRegistro(){
         }
     };
 
-    if (isLoading) return <p>Cargando...</p>;
-    if (error) return <p>Error: {error}</p>;
-
     return (
         <>
         <div>
@@ -121,6 +118,9 @@ function FormularioRegistro(){
                     onChange={(e) => setFechaNacimiento(e.target.value)}
                 />
                 </label>
+
+                {isLoading && <p>Cargando...</p>}
+                {error && <p>Error: {error}</p>}
 
                 <Boton type="submit">Registrar</Boton>
 

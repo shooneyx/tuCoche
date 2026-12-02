@@ -38,7 +38,7 @@ function FormularioLogin(){
 
   const navegar = useNavigate();
 
-  const { setToken, setUsuario } = useAuth(); //(token)obtiene token actual | actualiza token | accede al conexto compartido entre componentes
+  const { login } = useAuth();  //obtiene el login del context
 
   const enviarDatos = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,8 +54,7 @@ function FormularioLogin(){
       }
 
       const respuestaUsuario = await POST(datos);
-      setToken(respuestaUsuario.token);
-      setUsuario(respuestaUsuario.usuario);
+      login(respuestaUsuario.token, respuestaUsuario.usuario);
 
       setCorreo("");
       setContrasena("");
@@ -66,9 +65,6 @@ function FormularioLogin(){
       console.error("No se ha podido hacer", err);
     }
   };
-
-  if (isLoading) return <p>Cargando...</p>;
-  if (error) return <p>Error: {error}</p>;
 
   return (
     <>

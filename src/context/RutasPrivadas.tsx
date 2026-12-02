@@ -2,10 +2,10 @@ import { Navigate, Outlet } from "react-router";
 import useAuth from "./UseAuth";
 
 function RutaPrivadas(){
-    const {token} = useAuth();
+    const {isAutenticado} = useAuth();
 
     // Si no hay token, redirigimos al login
-    if(token === null){
+    if(!isAutenticado){
         return <Navigate to="/login" replace />;
     }
 
